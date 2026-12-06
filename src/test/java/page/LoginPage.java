@@ -17,17 +17,18 @@ public class LoginPage {
 
     // открываем страницу верификации
     public VerificationPage validLogin(AuthInfo info) {
-        loginField.setValue(info.getLogin());
-        passwordField.setValue(info.getPassword());
-        loginButton.click();
+        fillAndSubmit(info);
         return new VerificationPage();
     }
 
-    // Неверный пароль
     public LoginPage invalidLogin(AuthInfo info) {
+        fillAndSubmit(info);
+        return new LoginPage();
+    }
+
+    private void fillAndSubmit(AuthInfo info) {
         loginField.setValue(info.getLogin());
         passwordField.setValue(info.getPassword());
         loginButton.click();
-        return new LoginPage();
     }
 }

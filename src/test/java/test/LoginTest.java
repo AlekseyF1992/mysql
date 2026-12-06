@@ -17,8 +17,6 @@ public class LoginTest {
     @BeforeAll
     static void setUp() {
         Configuration.baseUrl = "http://localhost:9999";
-        Configuration.browserSize = "1920x1080";
-        Configuration.headless = true;
     }
 
     @Test
